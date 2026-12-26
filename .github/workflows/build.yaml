@@ -87,6 +87,9 @@ jobs:
         run: |
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          mkdir -p package/kernel/mac80211/patches/ath11k
+          cp custom_repo/patches/ath11k/950-ath11k-shrink-rx-buffer-rings.patch \
+            package/kernel/mac80211/patches/ath11k/
 
       - name: Configure firmware image
         run: |

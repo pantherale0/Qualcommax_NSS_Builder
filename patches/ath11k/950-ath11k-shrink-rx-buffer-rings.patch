@@ -1,0 +1,27 @@
+From: OpenWrt custom build
+Subject: [PATCH] ath11k: shrink RX buffer rings for 512 MB ipq807x
+
+Reduce the RX and monitor ring sizes to limit page-fragment-backed buffer
+consumption on the 512 MB Linksys MX4200 v1. Keep the refill ring at 2048
+as requested for this build.
+---
+--- a/drivers/net/wireless/ath/ath11k/dp.h
++++ b/drivers/net/wireless/ath/ath11k/dp.h
+@@ -217,12 +217,12 @@
+ #define DP_REO_EXCEPTION_RING_SIZE	128
+ #define DP_REO_CMD_RING_SIZE		256
+ #define DP_REO_STATUS_RING_SIZE		2048
+-#define DP_RXDMA_BUF_RING_SIZE		4096
++#define DP_RXDMA_BUF_RING_SIZE		2048
+ #define DP_RXDMA_REFILL_RING_SIZE	2048
+ #define DP_RXDMA_ERR_DST_RING_SIZE	1024
+-#define DP_RXDMA_MON_STATUS_RING_SIZE	1024
+-#define DP_RXDMA_MONITOR_BUF_RING_SIZE	4096
+-#define DP_RXDMA_MONITOR_DST_RING_SIZE	2048
+-#define DP_RXDMA_MONITOR_DESC_RING_SIZE	4096
++#define DP_RXDMA_MON_STATUS_RING_SIZE	512
++#define DP_RXDMA_MONITOR_BUF_RING_SIZE	2048
++#define DP_RXDMA_MONITOR_DST_RING_SIZE	1024
++#define DP_RXDMA_MONITOR_DESC_RING_SIZE	2048
+ 
+ #define DP_RX_RELEASE_RING_NUM	3
